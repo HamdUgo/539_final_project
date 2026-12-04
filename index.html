@@ -16,6 +16,7 @@
     </header>
 
     <main>
+        <!-- CAMERA VIEW -->
         <section class="photobooth" aria-labelledby="Camera">
             <h2 id="photobooth_heading">Camera</h2>
 
@@ -37,7 +38,7 @@
             <div id="controls">
                 <button type="button" id="capture_button">Snap</button>
 
-                <feildset id="timer">
+                <fieldset id="timer">
                     <legend>Timer</legend>
                     <input type="radio" id="timer_off" value="0" name="timer" checked>
                     <label for="timer_off">Off</label>
@@ -47,9 +48,55 @@
                     <label for="timer_5">5s</label>
                     <input type="radio" id="timer_10" value="10" name="timer">
                     <label for="timer_10">10s</label>
-                </feildset>
+                </fieldset>
+                <fieldset id="filter_options">
+                    <legend>Filters</legend>
+                    <input type="radio" id="filter_none" name="filter" value="none" checked>
+                    <label for="filter_none">None</label>
+                    <input type="radio" id="filter_grayscale" name="filter" value="grayscale">
+                    <label for="filter_grayscale">Old School</label>
+                    <input type="radio" id="filter_sepia" name="filter" value="sepia">
+                    <label for="filter_sepia">Vintage</label>
+                    <input type="radio" id="filter_invert" name="filter" value="invert">
+                    <label for="filter_invert">Negative</label>
+                    <input type="radio" id="filter_neon" name="filter" value="neon">
+                    <label for="filter_neon">Neon</label>
+                </fieldset>
+                <fieldset id="overlay_options">
+                    <legend>Overlays</legend>
+                    <input type="radio" id="overlay_none" name="overlay" value="none" checked>
+                    <label for="overlay_none">None</label>
+                    <input type="radio" id="overlay_celebration" name="overlay" value="celebration">
+                    <label for="overlay_celebration">Celebration</label>
+                    <input type="radio" id="overlay_glasses" name="overlay" value="glasses">
+                    <label for="overlay_glasses">Glasses</label>
+                    <input type="radio" id="overlay_heart" name="overlay" value="heart">
+                    <label for="overlay_heart">Heart</label>
+                    <input type="radio" id="overlay_mustache" name="overlay" value="mustache">
+                    <label for="overlay_mustache">Mustache</label>
+                    <input type="radio" id="overlay_top_hat" name="overlay" value="top_hat">
+                    <label for="overlay_top_hat">Top Hat</label>
+                </fieldset>
             </div>
+            <button type="button" id="gallery_button">View Gallery</button>
         </section>
+
+        <!-- GALLERY VIEW -->
+         <section id="gallery" aria-labelledby="gallery_heading" hidden>
+            <h2 id="gallery_heading">Gallery</h2>
+
+            <div id="gallery_toolbar">
+                <button type="button" id="save_button">Save Selected</button>
+                <button type="button" id="delete_button">Delete Selected</button>
+                <button type="button" id="back_button">Back to Camera</button>
+            </div>
+
+            <p id="empty_alert">No photos yet, go take some!</p>
+
+            <ul id="photo_grid"></ul>
+        </section>
+
+        <canvas id="canvas" hidden></canvas>
     </main>
 
     <footer>
