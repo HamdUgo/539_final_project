@@ -17,18 +17,17 @@
 
     <main>
         <!-- CAMERA VIEW -->
-        <section class="photobooth" aria-labelledby="Camera">
+        <section id="photobooth" aria-labelledby="Camera">
             <h2 id="photobooth_heading">Camera</h2>
 
             <div id="livefeed">
                 <video id="video" autoplay playsinline muted></video>
 
                 <div id="overlay_layer">
-                    <img src="assets/overlays/celebration.svg" id="celebration" class="overlay" hidden>
-                    <img src="assets/overlays/glasses.svg" id="glasses" class="overlay" hidden>
-                    <img src="assets/overlays/heart.svg" id="heart" class="overlay" hidden>
-                    <img src="assets/overlays/mustache.svg" id="mustache" class="overlay" hidden>
-                    <img src="assets/overlays/top_hat.svg" id="top_hat" class="overlay" hidden>
+                    <img src="assets/overlays/celebration.svg" id="celebration" alt="Celebration Overlay" class="overlay" hidden>
+                    <img src="assets/overlays/heart.svg" id="heart" alt="Heart Overlay" class="overlay" hidden>
+                    <img src="assets/overlays/summer.svg" id="summer" alt="Summer beach overlay" class="overlay" hidden>
+                    <img src="assets/overlays/classic.svg" id="classic" alt="Top hat, mustach, and monocle overlay" class="overlay" hidden>
                 </div>
 
                 <p id="countdown" aria-live="polite" hidden></p>
@@ -59,6 +58,8 @@
                     <label for="filter_sepia">Vintage</label>
                     <input type="radio" id="filter_invert" name="filter" value="invert">
                     <label for="filter_invert">Negative</label>
+                    <input type="radio" id="filter_summer" name="filter" value="summer">
+                    <label for="filter_summer">Summer</label>
                     <input type="radio" id="filter_neon" name="filter" value="neon">
                     <label for="filter_neon">Neon</label>
                 </fieldset>
@@ -68,14 +69,12 @@
                     <label for="overlay_none">None</label>
                     <input type="radio" id="overlay_celebration" name="overlay" value="celebration">
                     <label for="overlay_celebration">Celebration</label>
-                    <input type="radio" id="overlay_glasses" name="overlay" value="glasses">
-                    <label for="overlay_glasses">Glasses</label>
                     <input type="radio" id="overlay_heart" name="overlay" value="heart">
-                    <label for="overlay_heart">Heart</label>
-                    <input type="radio" id="overlay_mustache" name="overlay" value="mustache">
-                    <label for="overlay_mustache">Mustache</label>
-                    <input type="radio" id="overlay_top_hat" name="overlay" value="top_hat">
-                    <label for="overlay_top_hat">Top Hat</label>
+                    <label for="overlay_heart">Love</label>
+                    <input type="radio" id="overlay_summer" name="overlay" value="summer">
+                    <label for="overlay_summer">Summer Beach</label>
+                    <input type="radio" id="overlay_classic" name="overlay" value="classic">
+                    <label for="overlay_classic">Classical</label>
                 </fieldset>
             </div>
             <button type="button" id="gallery_button">View Gallery</button>
