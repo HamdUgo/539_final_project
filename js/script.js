@@ -4,11 +4,13 @@ const video = document.querySelector("#video");
 const canvas = document.querySelector("#canvas");
 const countdown = document.querySelector("#countdown");
 const statusMessage = document.querySelector("#status");
+
+// Flash
+const flash = document.querySelector("#flash");
 const snapButton = document.querySelector("#capture_button");
 const galleryButton = document.querySelector("#gallery_button");
 
 // Control elements
-const timerOptions = document.querySelector("#timer");
 const filterOptions = document.querySelector("#filter_options");
 const overlayOptions = document.querySelector("#overlay_options");
 
@@ -23,8 +25,12 @@ const backButton = document.querySelector("#back_button");
 const emptyAlert = document.querySelector("#empty_alert");
 const photoGrid = document.querySelector("#photo_grid");
 
+// Photo Count
+const selectedCount = document.querySelector("#selected_count");
+
 let photos = [];
 
+// Filter options for summer and neon generated using Claude Opus 5.5. The others are standard CSS filters.
 const filters = {
     none: "none",
     grayscale: "grayscale(100%)",
@@ -53,20 +59,17 @@ async function startCamera() {
   }
 }
 
-// ========= Switch between camera and gallery views ===========
-// hide photoboothSection and show gallerySection
+
 function showGallery() {
     photoboothSection.hidden = true;
     gallerySection.hidden = false;
 }
 
-//hide gallerySection and show photoboothSection
 function showCamera() {
     gallerySection.hidden = true;
     photoboothSection.hidden = false;
 }
 
-// ========= Filters ===========
 function applyFilter() {
     const currentFilter = getCheckedValue("filter");
     video.style.filter = filters[currentFilter];
@@ -109,7 +112,17 @@ function runCountdown(seconds) {
 }
 
 function takePhoto() {
+    if (video.videoWidth === 0 || video.videoHeight === 0) {
+        statusMessage.textContent = "Video not ready. Please try again.";
+        snapButton.disabled = false;
+        countdown.hidden = true;
+        return;
+    }
     console.log("Taking photo...");
+
+    // Used Claude Opus 5.5 to help me set up the flash animation.
+    flash.classList.add("is-firing");
+
     canvas.width = video.videoWidth;
     canvas.height = video.videoHeight;
     const context = canvas.getContext("2d");
@@ -154,6 +167,7 @@ function renderGallery() {
     });
 
     emptyAlert.hidden = photos.length > 0;
+    updateSelectedCount();
 }
 
 function getSelectedIds() {
@@ -196,6 +210,10 @@ function saveSelected() {
     });
 }
 
+function updateSelectedCount() {
+    const count = getSelectedIds().length;
+    selectedCount.textContent = `${count} selected`;
+}
 
 snapButton.addEventListener("click", handleSnapClick);
 galleryButton.addEventListener("click", showGallery);
@@ -204,6 +222,11 @@ filterOptions.addEventListener("change", applyFilter);
 overlayOptions.addEventListener("change", applyOverlay);
 saveButton.addEventListener("click", saveSelected);
 deleteButton.addEventListener("click", deleteSelected);
+photoGrid.addEventListener("change", updateSelectedCount);
+// Used Claude Opus 5.5 to help me set up the flash animation.
+flash.addEventListener("animationend", function() {
+    flash.classList.remove("is-firing");
+});
 
 startCamera();
 renderGallery();

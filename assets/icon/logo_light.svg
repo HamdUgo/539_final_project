@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 193.72 102.87">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #00a14b;
+      }
+
+      .cls-2 {
+        fill: #ed1c24;
+      }
+
+      .cls-3 {
+        letter-spacing: 0em;
+      }
+
+      .cls-4 {
+        fill: #231f20;
+        font-family: Outfit-Bold, Outfit;
+        font-size: 20px;
+        font-weight: 700;
+      }
+
+      .cls-5 {
+        letter-spacing: -.04em;
+      }
+
+      .cls-6 {
+        letter-spacing: -.04em;
+      }
+
+      .cls-7 {
+        letter-spacing: 0em;
+      }
+
+      .cls-8 {
+        fill: #21409a;
+      }
+
+      .cls-9 {
+        letter-spacing: 0em;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <g>
+        <path class="cls-1" d="M78.09,0h37.54v13.22c0,4.97-4.03,9-9,9h-19.54c-4.96,0-9-4.03-9-9V0H78.09Z"/>
+        <path class="cls-1" d="M95.02,24.42h71.06v13.22c0,4.97-4.03,9-9,9h-53.06c-4.97,0-9-4.03-9-9V24.42H95.02Z" transform="translate(95.02 166.08) rotate(-90)"/>
+        <path class="cls-1" d="M36.64,24.42h53.06c4.97,0,9,4.03,9,9v13.22H27.64v-13.22C27.64,28.45,31.68,24.42,36.64,24.42Z" transform="translate(27.64 98.71) rotate(-90)"/>
+        <path class="cls-2" d="M-24.42,24.42h62.06c4.97,0,9,4.04,9,9v13.22H-15.42c-4.97,0-9-4.03-9-9V24.42H-24.42Z" transform="translate(-24.42 46.64) rotate(-90)"/>
+        <path class="cls-8" d="M121.05,24.42h62.06c4.97,0,9,4.03,9,9v13.22h-62.06c-4.97,0-9-4.03-9-9V24.42H121.05Z" transform="translate(121.05 192.11) rotate(-90)"/>
+        <path class="cls-8" d="M164.85,7.07h35.53v13.22c0,4.97-4.04,9-9,9h-17.53c-4.97,0-9-4.03-9-9V7.07H164.85Z" transform="translate(164.43 200.79) rotate(-90)"/>
+        <path class="cls-2" d="M19.38,6.65h35.53v13.23c0,4.96-4.04,9-9,9h-17.53c-4.97,0-9-4.04-9-9V6.65H19.38Z" transform="translate(19.38 54.91) rotate(-90)"/>
+        <path class="cls-1" d="M87.09,48.84h19.54c4.97,0,9,4.03,9,9v13.22h-37.54v-13.22C78.09,52.87,82.13,48.84,87.09,48.84Z"/>
+        <circle class="cls-1" cx="96.86" cy="35.53" r="11.15"/>
+      </g>
+      <text class="cls-4" transform="translate(51.26 94.93)"><tspan class="cls-7" x="0" y="0">P</tspan><tspan x="12.42" y="0">H</tspan><tspan class="cls-6" x="27.02" y="0">OT</tspan><tspan class="cls-3" x="54.44" y="0">OB</tspan><tspan class="cls-9" x="83.38" y="0">O</tspan><tspan class="cls-5" x="99.7" y="0">O</tspan><tspan x="115.08" y="0">TH</tspan></text>
+    </g>
+  </g>
+</svg>

@@ -4,7 +4,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pose Photo Booth</title>
+  <title>POP Photobooth</title>
+  <meta name="description" content="A simple digital photobooth. Frame, shoot, print.">
+
   <link rel="stylesheet" href="css/html5reset.css">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js" defer></script>
@@ -12,13 +14,14 @@
 
 <body>
     <header>
-        <h1>Pose Photo Booth</h1>
+        <h1>
+            <img src="assets/icon/logo_no_caption.svg" alt="POP Photobooth" class="logo">
+        </h1>
     </header>
 
     <main>
-        <!-- CAMERA VIEW -->
-        <section id="photobooth" aria-labelledby="Camera">
-            <h2 id="photobooth_heading">Camera</h2>
+        <section id="photobooth" aria-labelledby="photobooth_heading">
+            <h2 id="photobooth_heading" class="visually-hidden">Camera</h2>
 
             <div id="livefeed">
                 <video id="video" autoplay playsinline muted></video>
@@ -27,11 +30,14 @@
                     <img src="assets/overlays/celebration.svg" id="celebration" alt="Celebration Overlay" class="overlay" hidden>
                     <img src="assets/overlays/heart.svg" id="heart" alt="Heart Overlay" class="overlay" hidden>
                     <img src="assets/overlays/summer.svg" id="summer" alt="Summer beach overlay" class="overlay" hidden>
-                    <img src="assets/overlays/classic.svg" id="classic" alt="Top hat, mustach, and monocle overlay" class="overlay" hidden>
+                    <img src="assets/overlays/classic.svg" id="classic" alt="Top hat, mustache, and monocle overlay" class="overlay" hidden>
                 </div>
 
                 <p id="countdown" aria-live="polite" hidden></p>
+
+                <div id="flash" aria-hidden="true"></div>
             </div>
+
             <p id="status" aria-live="polite"></p>
 
             <div id="controls">
@@ -76,21 +82,25 @@
                     <input type="radio" id="overlay_classic" name="overlay" value="classic">
                     <label for="overlay_classic">Classical</label>
                 </fieldset>
+
+                <button type="button" id="gallery_button">Gallery</button>
             </div>
-            <button type="button" id="gallery_button">View Gallery</button>
         </section>
 
-        <!-- GALLERY VIEW -->
-         <section id="gallery" aria-labelledby="gallery_heading" hidden>
-            <h2 id="gallery_heading">Gallery</h2>
+        <section id="gallery" aria-labelledby="gallery_heading" hidden>
 
-            <div id="gallery_toolbar">
-                <button type="button" id="save_button">Save Selected</button>
-                <button type="button" id="delete_button">Delete Selected</button>
-                <button type="button" id="back_button">Back to Camera</button>
+            <div id="gallery_header">
+                <h2 id="gallery_heading">Gallery</h2>
+                <button type="button" id="back_button">Camera <span aria-hidden="true"></span></button>
             </div>
 
-            <p id="empty_alert">No photos yet, go take some!</p>
+            <div id="gallery_toolbar">
+                <button type="button" id="save_button">Save selected</button>
+                <button type="button" id="delete_button">Delete selected</button>
+                <p id="selected_count" aria-live="polite">0 selected</p>
+            </div>
+
+            <p id="empty_alert">No pictures yet. Go take your some photos!</p>
 
             <ul id="photo_grid"></ul>
         </section>
@@ -99,7 +109,7 @@
     </main>
 
     <footer>
-        <p>&copy; 2026 Pose Photo Booth. All rights reserved.</p>
+        <p>&copy; 2026 POP Photobooth. Made for SI 539.</p>
     </footer>
 </body>
 </html>

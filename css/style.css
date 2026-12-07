@@ -1,3 +1,253 @@
+/* Begin section written by claude opus 5.5 to help me override the Google display preset and controls */
 [hidden] {
   display: none !important;
+}
+
+.visually-hidden,
+#controls input[type="radio"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+
+body {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px;
+  font-family: Inter, system-ui, sans-serif;
+  color: #091129;
+  background: #EDECEC;
+}
+
+header {
+  margin-bottom: 24px;
+}
+
+.logo {
+  height: 56px;
+}
+
+footer {
+  margin-top: 48px;
+  font-size: 0.75rem;
+  color: #5D5354;
+}
+
+
+
+button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 999px;
+  background: #091129;
+  color: #FFFFFF;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #C8C3C3;
+  color: #5D5354;
+  cursor: not-allowed;
+}
+
+#capture_button {
+  background: #00A14B;
+  color: #091129;
+}
+
+#capture_button:disabled {
+  background: #C8C3C3;
+}
+
+#capture_button,
+#gallery_button,
+#back_button {
+  font-size: 1.5rem;
+}
+
+#save_button {
+  background: #21409A;
+}
+
+#delete_button {
+  background: #AC1117;
+}
+
+
+
+#livefeed {
+  position: relative;
+  /* As wide as the page, but never taller than 60% of the screen - used Claude Opus 5.5 to help me find optimal width for camera view*/
+  width: min(100%, calc(60vh * 16 / 9));
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #091129;
+}
+
+#video,
+.overlay {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+#overlay_layer,
+.overlay,
+#countdown,
+#flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+#countdown {
+  display: grid;
+  place-items: center;
+  font-size: 160px;
+  font-weight: 700;
+  color: #FFFFFF;
+  text-shadow: 0 2px 8px rgb(0 0 0 / 0.4);
+}
+
+/* Used Claude Opus 5.5 to help me setup a flash in the camera */
+#flash {
+  background: #FFFFFF;
+  opacity: 0;
+}
+
+#flash.is-firing {
+  animation: flash 280ms;
+}
+
+@keyframes flash {
+  0%   { opacity: 0; }
+  30%  { opacity: 0.85; }
+  100% { opacity: 0; }
+}
+
+#status {
+  min-height: 1.5em;
+  margin: 8px 0;
+  text-align: center;
+  color: #5D5354;
+}
+
+
+
+#controls {
+  display: grid;
+  grid-template-columns: auto auto 1fr 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding: 20px 24px;
+  border-radius: 28px;
+  background: #FFFFFF;
+}
+
+#controls fieldset {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  border: none;
+  padding: 0;
+}
+
+#controls #timer {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+#controls legend {
+  padding-bottom: 8px;
+  font-weight: 600;
+}
+
+#controls label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 4px;
+  border: 2px solid #091129;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  text-align: center;
+  cursor: pointer;
+}
+
+#controls input:checked + label {
+  background: #091129;
+  color: #FFFFFF;
+}
+
+#controls input:focus-visible + label {
+  outline: 3px solid #345FDD;
+}
+
+
+
+#gallery_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 4px solid #091129;
+}
+
+#gallery_heading {
+  font-size: 2.5rem;
+}
+
+#gallery_toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+#selected_count {
+  margin-left: auto;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+#photo_grid {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+#photo_grid label {
+  position: relative;
+  display: block;
+  padding: 10px;
+  border-radius: 26px;
+  background: #C8C3C3;
+  cursor: pointer;
+}
+
+#photo_grid img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+#photo_grid label:has(input:checked) {
+  background: #091129;
+}
+
+#photo_grid input {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 24px;
+  height: 24px;
 }
