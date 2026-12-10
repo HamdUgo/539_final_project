@@ -77,7 +77,22 @@ button:disabled {
   background: #AC1117;
 }
 
+button:hover:not(:disabled) {
+  background: #2B3A66;
+}
 
+#capture_button:hover:not(:disabled) {
+  background: #4CD688;
+  box-shadow: inset 0 0 0 3px #091129;
+}
+
+#save_button:hover:not(:disabled) {
+  background: #162C6B;
+}
+
+#delete_button:hover:not(:disabled) {
+  background: #7A0C10;
+}
 
 #livefeed {
   position: relative;
@@ -203,6 +218,10 @@ button:disabled {
   font-size: 2.5rem;
 }
 
+#gallery_heading:focus {
+  outline: none;
+}
+
 #gallery_toolbar {
   display: flex;
   align-items: center;
@@ -250,4 +269,68 @@ button:disabled {
   left: 20px;
   width: 24px;
   height: 24px;
+}
+
+#photo_grid label:has(input:focus-visible) {
+  outline: 3px solid #345FDD;
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+
+  body {
+    padding: 16px;
+  }
+
+  .logo {
+    height: 40px;
+  }
+
+  #livefeed {
+    border-radius: 16px;
+  }
+
+  #countdown {
+    font-size: 96px;
+  }
+
+  #controls {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  #capture_button,
+  #gallery_button {
+    width: 100%;
+  }
+
+  #capture_button,
+  #gallery_button,
+  #back_button {
+    font-size: 1.25rem;
+  }
+
+  #controls #timer {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  #gallery_heading {
+    font-size: 1.75rem;
+  }
+
+  #gallery_toolbar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  #selected_count {
+    font-size: 1rem;
+  }
+
+  #photo_grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
 }

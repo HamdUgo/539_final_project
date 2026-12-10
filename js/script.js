@@ -63,11 +63,13 @@ async function startCamera() {
 function showGallery() {
     photoboothSection.hidden = true;
     gallerySection.hidden = false;
+    document.querySelector("#gallery_heading").focus();
 }
 
 function showCamera() {
     gallerySection.hidden = true;
     photoboothSection.hidden = false;
+    galleryButton.focus();
 }
 
 function applyFilter() {
@@ -98,7 +100,6 @@ function runCountdown(seconds) {
     let count = seconds;
     snapButton.disabled = true;
     countdown.textContent = count;
-    countdown.hidden = false;
 
     const interval = setInterval(function() {
         count = count - 1;
@@ -107,6 +108,7 @@ function runCountdown(seconds) {
         if (count === 0) {
             clearInterval(interval);
             takePhoto();
+            snapButton.focus();
         }
     }, 1000);
 }
@@ -115,7 +117,7 @@ function takePhoto() {
     if (video.videoWidth === 0 || video.videoHeight === 0) {
         statusMessage.textContent = "Video not ready. Please try again.";
         snapButton.disabled = false;
-        countdown.hidden = true;
+        countdown.textContent = "";
         return;
     }
     console.log("Taking photo...");
@@ -139,12 +141,15 @@ function takePhoto() {
     }
 
     const imageData = canvas.toDataURL("image/png");
-    photos.push({id: Date.now(), src: imageData});
+    const filterName = document.querySelector('input[name="filter"]:checked + label').textContent;
+    const overlayName = document.querySelector('input[name="overlay"]:checked + label').textContent;
+
+    photos.push({id: Date.now(), src: imageData, filter: filterName, overlay: overlayName});
     console.log("Photo taken and added to gallery.");
     snapButton.disabled = false;
-    countdown.hidden = true;
+    countdown.textContent = "";
     renderGallery();
-    statusMessage.textContent = "Photo taken!";
+    statusMessage.textContent = `Photo ${photos.length} taken!`;
 }
 
 function renderGallery() {
@@ -159,7 +164,7 @@ function renderGallery() {
         checkbox.type = "checkbox";
         checkbox.value = photo.id;
         img.src = photo.src;
-        img.alt = `Photo ${index + 1}`;
+        img.alt = `Photo ${index + 1}, filter: ${photo.filter}, overlay: ${photo.overlay}`;
 
         label.append(checkbox, img);
         listItem.append(label);

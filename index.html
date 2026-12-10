@@ -24,16 +24,16 @@
             <h2 id="photobooth_heading" class="visually-hidden">Camera</h2>
 
             <div id="livefeed">
-                <video id="video" autoplay playsinline muted></video>
+                <video id="video" autoplay playsinline muted aria-label="Live camera preview"></video>
 
                 <div id="overlay_layer">
-                    <img src="assets/overlays/celebration.svg" id="celebration" alt="Celebration Overlay" class="overlay" hidden>
-                    <img src="assets/overlays/heart.svg" id="heart" alt="Heart Overlay" class="overlay" hidden>
-                    <img src="assets/overlays/summer.svg" id="summer" alt="Summer beach overlay" class="overlay" hidden>
-                    <img src="assets/overlays/classic.svg" id="classic" alt="Top hat, mustache, and monocle overlay" class="overlay" hidden>
+                    <img src="assets/overlays/celebration.svg" id="celebration" alt="Celebration overlay" class="overlay" hidden>
+                    <img src="assets/overlays/heart.svg" id="heart" alt="Love overlay with hearts" class="overlay" hidden>
+                    <img src="assets/overlays/summer.svg" id="summer" alt="Summer Beach overlay" class="overlay" hidden>
+                    <img src="assets/overlays/classic.svg" id="classic" alt="Classical overlay with a top hat, mustache, and monocle" class="overlay" hidden>
                 </div>
 
-                <p id="countdown" aria-live="polite" hidden></p>
+                <p id="countdown" aria-live="polite"></p>
 
                 <div id="flash" aria-hidden="true"></div>
             </div>
@@ -48,11 +48,11 @@
                     <input type="radio" id="timer_off" value="0" name="timer" checked>
                     <label for="timer_off">Off</label>
                     <input type="radio" id="timer_3" value="3" name="timer">
-                    <label for="timer_3">3s</label>
+                    <label for="timer_3"><span aria-hidden="true">3s</span><span class="visually-hidden">3 seconds</span></label>
                     <input type="radio" id="timer_5" value="5" name="timer">
-                    <label for="timer_5">5s</label>
+                    <label for="timer_5"><span aria-hidden="true">5s</span><span class="visually-hidden">5 seconds</span></label>
                     <input type="radio" id="timer_10" value="10" name="timer">
-                    <label for="timer_10">10s</label>
+                    <label for="timer_10"><span aria-hidden="true">10s</span><span class="visually-hidden">10 seconds</span></label>
                 </fieldset>
                 <fieldset id="filter_options">
                     <legend>Filters</legend>
@@ -90,7 +90,7 @@
         <section id="gallery" aria-labelledby="gallery_heading" hidden>
 
             <div id="gallery_header">
-                <h2 id="gallery_heading">Gallery</h2>
+                <h2 id="gallery_heading" tabindex="-1">Gallery</h2>
                 <button type="button" id="back_button">Camera <span aria-hidden="true"></span></button>
             </div>
 
@@ -100,7 +100,7 @@
                 <p id="selected_count" aria-live="polite">0 selected</p>
             </div>
 
-            <p id="empty_alert">No pictures yet. Go take your some photos!</p>
+            <p id="empty_alert">No pictures yet. Go take some photos!</p>
 
             <ul id="photo_grid"></ul>
         </section>
